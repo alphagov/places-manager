@@ -9,6 +9,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <%= render "govuk_publishing_components/components/summary_list", PlacePresenter.new(@place).summary_list(self) %>
+   <%= render "govuk_publishing_components/components/map", {geojson: "/assets/govuk_publishing_components/components/map/map-test.geojson",heading_text: "Birmingham and surrounding places",zoom: 9,centre: [-1.89032729180704,52.485470314900795]} %>
+   <%= render "govuk_publishing_components/components/summary_list", PlacePresenter.new(@place).summary_list(self) %>
   </div>
 </div>
