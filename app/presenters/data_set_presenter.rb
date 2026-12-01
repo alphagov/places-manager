@@ -12,6 +12,8 @@ class DataSetPresenter
       { field: "Status", value: status_tag.html_safe },
     ]
 
+    summary_items << { field: "Processing error", value: @data_set.processing_error } if @data_set.processing_error.present?
+
     { items: summary_items }
   end
 
