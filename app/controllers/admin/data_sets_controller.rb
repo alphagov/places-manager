@@ -63,12 +63,12 @@ protected
   end
 
   def bad_encoding
-    @form_errors = [{ id: "data_set[data_file]", href: "data-set-data-file-field", text: "Could not process CSV file. Please check the format." }]
+    @form_errors = [{ id: "data_set[data_file]", href: "data-set-data-file-field", text: I18n.t("presenters.data_set.status.import_failed") }]
     render "new", status: :unprocessable_entity
   end
 
   def bad_csv
-    @form_errors = [{ id: "data_set[data_file]", href: "#data-set-data-file-field", text: "Could not process CSV file. Please check the format." }]
+    @form_errors = [{ id: "data_set[data_file]", href: "#data-set-data-file-field", text: I18n.t("presenters.data_set.status.import_failed") }]
     render "new", status: :unprocessable_entity
   end
 

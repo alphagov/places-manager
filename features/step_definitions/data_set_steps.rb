@@ -78,7 +78,7 @@ When(/^I upload the exported CSV to the "(.*?)" service$/) do |name|
 end
 
 Then(/^I should see an indication that my file was not accepted$/) do
-  expect(page).to have_content("Could not process CSV file. Please check the format.")
+  expect(page).to have_content("Import failed")
 end
 
 Then(/^I should see an indication that my data set import failed$/) do
@@ -98,7 +98,7 @@ Then(/^I should see an indication that my data set is empty$/) do
 end
 
 Then(/^I should see an indication that there was an import problem$/) do
-  expect(page).to have_content("Database error occurred. Please try re-importing.")
+  expect(page).to have_content("Import failed")
 end
 
 Then(/^I should be on the page for the latest data set for the "(.*?)" service$/) do |name|
