@@ -62,13 +62,13 @@ class Admin::ServicesController < InheritedResources::Base
   end
 
   def bad_csv
-    @form_errors = [{ id: "service[data_file]", href: "#service-data-file-field", text: "Could not process CSV file. Please check the format." }]
+    @form_errors = [{ id: "service[data_file]", href: "#service-data-file-field", text: I18n.t("presenters.data_set.status.import_failed") }]
     @service = Service.new(service_params)
     render "new", status: :unprocessable_entity
   end
 
   def bad_encoding
-    @form_errors = [{ id: "service[data_file]", href: "#service-data-file-field", text: "Could not process CSV file. Please check the format." }]
+    @form_errors = [{ id: "service[data_file]", href: "#service-data-file-field", text: I18n.t("presenters.data_set.status.import_failed") }]
     @service = Service.new(service_params(correct_encoding: false))
     render "new", status: :unprocessable_entity
   end

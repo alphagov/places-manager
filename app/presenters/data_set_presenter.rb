@@ -12,6 +12,8 @@ class DataSetPresenter
       { field: "Status", value: status_tag.html_safe },
     ]
 
+    summary_items << { field: "Processing error", value: @data_set.processing_error } if @data_set.processing_error.present?
+
     { items: summary_items }
   end
 
@@ -30,7 +32,7 @@ class DataSetPresenter
       tag_parts = { color: "red", text: I18n.t("presenters.data_set.status.no_places") } if @data_set.number_of_places.zero?
     else
       tag_parts = { color: "grey", text: I18n.t("presenters.data_set.status.processing") }
-      tag_parts = { color: "red", text: @data_set.processing_error } if @data_set.processing_error.present?
+      tag_parts = { color: "red", text: I18n.t("presenters.data_set.status.import_failed") } if @data_set.processing_error.present?
     end
 
     "<span class=\"govuk-tag govuk-tag--#{tag_parts[:color]}\">#{tag_parts[:text]}</span>"

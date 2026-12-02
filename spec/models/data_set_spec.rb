@@ -207,7 +207,7 @@ RSpec.describe(DataSet, type: :model) do
       ds = @service.data_sets.create!(data_file: File.open(fixture_file_path("bad_csv.csv")))
       ds.process_csv_data
       ds.reload
-      expect(ds.processing_error).to(eq("Could not process CSV file. Please check the format."))
+      expect(ds.processing_error).to(eq("Problem importing dataset: Any value after quoted field isn't allowed in line 1."))
       expect(ds.csv_data).to(be_nil)
     end
 
