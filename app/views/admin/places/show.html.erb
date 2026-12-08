@@ -9,6 +9,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    <%= render "govuk_publishing_components/components/map", {geojson: geojson_dataurl(@place), heading_text: "#{@place.source_address}", zoom: 10, centre: [@place.lng,@place.lat]} %>
     <%= render "govuk_publishing_components/components/summary_list", PlacePresenter.new(@place).summary_list(self) %>
   </div>
 </div>
