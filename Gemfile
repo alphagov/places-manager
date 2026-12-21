@@ -39,6 +39,7 @@ group :test do
   gem "factory_bot_rails"
   gem "govuk_test"
   gem "rails-controller-testing"
+  gem "rspec"
   gem "rspec-rails"
   gem "simplecov", require: false
   gem "webmock", require: false

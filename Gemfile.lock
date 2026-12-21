@@ -692,6 +692,10 @@ GEM
     rinku (2.0.6)
     rouge (5.1.0)
       strscan (~> 3.1)
+    rspec (3.13.2)
+      rspec-core (~> 3.13.0)
+      rspec-expectations (~> 3.13.0)
+      rspec-mocks (~> 3.13.0)
     rspec-core (3.13.7)
       rspec-support (~> 3.13.0)
     rspec-expectations (3.13.6)
@@ -873,6 +877,7 @@ DEPENDENCIES
   rails (= 8.1.4.1)
   rails-controller-testing
   responders
+  rspec
   rspec-rails
   rubocop-govuk
   sentry-sidekiq
