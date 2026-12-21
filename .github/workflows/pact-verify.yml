@@ -53,6 +53,7 @@ jobs:
       - if: inputs.pact_artifact == ''
         run: bundle exec rake pact:verify
         env:
+          DISABLE_SIMPLECOV: true
           PACT_CONSUMER_VERSION: ${{ inputs.pact_consumer_version }}
       - if: inputs.pact_artifact != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -65,3 +66,5 @@ jobs:
         run: |
           # shellcheck disable=SC2102
           bundle exec rake pact:verify:at[tmp/pacts/${{ inputs.pact_artifact_file_to_verify }}]
+        env:
+          DISABLE_SIMPLECOV: true

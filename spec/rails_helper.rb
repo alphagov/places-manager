@@ -1,11 +1,14 @@
 ENV["RAILS_ENV"] ||= "test"
 
 require "simplecov"
-SimpleCov.start "rails" do
-  enable_coverage :branch
-  minimum_coverage line: 90
-  skip "lib/tasks/cucumber.rake"
-  skip "lib/tasks/lint.rake"
+
+unless ENV["DISABLE_SIMPLECOV"] || ARGV.any? { |arg| arg.include?("pact") }
+  SimpleCov.start "rails" do
+    enable_coverage :branch
+    minimum_coverage line: 90
+    skip "lib/tasks/cucumber.rake"
+    skip "lib/tasks/lint.rake"
+  end
 end
 
 require File.expand_path("../config/environment", __dir__)
