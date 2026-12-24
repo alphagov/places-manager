@@ -119,7 +119,7 @@ GEM
       bigdecimal
       rexml
     crass (1.0.10)
-    csv (3.3.7)
+    csv (3.3.8)
     cucumber (12.0.1)
       base64 (~> 0.2)
       builder (~> 3.2)
