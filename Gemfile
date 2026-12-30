@@ -28,7 +28,7 @@ group :development, :test do
   gem "database_cleaner-active_record"
   gem "debug"
   gem "erb_lint", require: false
-  gem "pact", "~> 1.67", require: false
+  gem "pact", require: false
   gem "pact_broker-client"
   gem "pry-byebug"
   gem "rubocop-govuk"
@@ -39,6 +39,7 @@ group :test do
   gem "factory_bot_rails"
   gem "govuk_test"
   gem "rails-controller-testing"
+  gem "rspec"
   gem "rspec-rails"
   gem "simplecov", require: false
   gem "webmock", require: false

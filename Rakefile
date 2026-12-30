@@ -6,11 +6,19 @@ require File.expand_path("config/application", __dir__)
 Rails.application.load_tasks
 
 begin
-  require "pact/tasks"
   require "rspec/core/rake_task"
-  RSpec::Core::RakeTask.new(:spec)
+
+  RSpec::Core::RakeTask.new(:pact_verify) do |task|
+    task.pattern = "spec/pact/consumers/**/*_spec.rb"
+    task.rspec_opts = "--tag pact"
+  end
+
+  namespace :pact do
+    desc "Pact verification"
+    task verify: :pact_verify
+  end
 rescue LoadError
-  # Pact/RSpec not available in all environments
+  # Pact isn't available in all environments
 end
 
 Rake::Task[:default].clear if Rake::Task.task_defined?(:default)
